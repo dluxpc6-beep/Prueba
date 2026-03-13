@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Página de Prueba</title>
+    <style>
+        body {
+            background-color: #a7c7e7; /* Azul pastel */
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        p {
+            font-size: 18px;
+            color: #34495e;
+        }
+    </style>
+</head>
+<body>
+    <h1>Página de Prueba</h1>
+    <p id="contador"></p>
+
+    <script>
+        // Recuperar visitas almacenadas en el navegador
+        let visitas = localStorage.getItem("contadorVisitas");
+
+        // Si no existe, inicializar en 0
+        if (visitas === null) {
+            visitas = 0;
+        }
+
+        // Incrementar visitas
+        visitas++;
+
+        // Guardar nuevamente en localStorage
+        localStorage.setItem("contadorVisitas", visitas);
+
+        // Mostrar en la página
+        document.getElementById("contador").textContent = 
+            "Cantidad de veces que visitaste esta página: " + visitas;
+    </script>
+</body>
+</html>
